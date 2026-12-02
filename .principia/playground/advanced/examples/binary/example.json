@@ -1,0 +1,8 @@
+{
+  "description": "Encode exact hexadecimal bytes and inspect the decoded byte sequence.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

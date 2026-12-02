@@ -1,0 +1,8 @@
+{
+  "description": "Generate structured Wi-Fi, contact, email and location codes.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

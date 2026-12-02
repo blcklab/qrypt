@@ -1,0 +1,8 @@
+{
+  "description": "Inspect SVG, PNG bytes, and raw RGBA output without network access.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

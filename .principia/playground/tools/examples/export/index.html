@@ -1,0 +1,42 @@
+<main class="qrypt-shell">
+  <header>
+    <span class="qrypt-kicker">BLCKLAB / QRYPT / 0.1.0</span>
+    <h1>Export Laboratory</h1>
+    <p>Inspect SVG, PNG bytes, and raw RGBA output without network access.</p>
+  </header>
+  <div class="qrypt-grid">
+    <section class="qrypt-panel">
+      <h2>Configuration</h2>
+      <div class="qrypt-controls">
+        <label for="qrypt-payload">Text
+          <textarea id="qrypt-payload" rows="3">Optical transmission / 01</textarea>
+        </label>
+        <label for="qrypt-format">Output format
+          <select id="qrypt-format">
+            <option value="svg">SVG</option>
+            <option value="png" selected>PNG</option>
+            <option value="pixels">RGBA pixels</option>
+          </select>
+        </label>
+        <label for="qrypt-scale">Pixels per module
+          <input id="qrypt-scale" type="range" value="8" min="2" max="12" step="1">
+        </label>
+        <button id="qrypt-generate" type="button">Render output</button>
+      </div>
+      <p id="qrypt-status" class="qrypt-status" role="status" aria-live="polite">Ready</p>
+    </section>
+    <section class="qrypt-panel">
+      <h2>Optical output</h2>
+      <div id="qrypt-preview" class="qrypt-stage"></div>
+      <div class="qrypt-metrics">
+        <span id="qrypt-version">Version</span>
+        <span id="qrypt-size">Dimensions</span>
+        <span id="qrypt-mask">Mask</span>
+      </div>
+      <label for="qrypt-output">Export data (select to copy)
+  <textarea id="qrypt-output" rows="3" readonly></textarea>
+</label>
+    </section>
+  </div>
+  <footer class="qrypt-foot">PNG data URL or SVG markup can be copied manually · Sandbox downloads are not assumed</footer>
+</main>

@@ -1,0 +1,8 @@
+{
+  "description": "Design a real, scannable optical code from any text or URL.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

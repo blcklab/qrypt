@@ -1,0 +1,8 @@
+{
+  "description": "Round-trip generated pixels or decode a local QR image.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

@@ -1,0 +1,30 @@
+<main class="qrypt-shell">
+  <header>
+    <span class="qrypt-kicker">BLCKLAB / QRYPT / 0.1.0</span>
+    <h1>Binary Laboratory</h1>
+    <p>Encode exact hexadecimal bytes and inspect the decoded byte sequence.</p>
+  </header>
+  <div class="qrypt-grid">
+    <section class="qrypt-panel">
+      <h2>Configuration</h2>
+      <div class="qrypt-controls">
+        <label for="qrypt-payload">Hexadecimal bytes
+          <textarea id="qrypt-payload" rows="3">00 01 02 7f 80 ff</textarea>
+        </label>
+        <button id="qrypt-generate" type="button">Encode bytes</button>
+      </div>
+      <p id="qrypt-status" class="qrypt-status" role="status" aria-live="polite">Ready</p>
+    </section>
+    <section class="qrypt-panel">
+      <h2>Optical output</h2>
+      <div id="qrypt-preview" class="qrypt-stage"></div>
+      <div class="qrypt-metrics">
+        <span id="qrypt-version">Version</span>
+        <span id="qrypt-size">Dimensions</span>
+        <span id="qrypt-mask">Mask</span>
+      </div>
+      <pre id="qrypt-output" class="qrypt-code"></pre>
+    </section>
+  </div>
+  <footer class="qrypt-foot">Generated locally · No external services · Qrypt 0.1.0</footer>
+</main>

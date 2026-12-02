@@ -1,0 +1,237 @@
+{
+  "title": "Qrypt Playground",
+  "description": "A collection of optical code laboratories.",
+  "defaultPlugin": "studio",
+  "plugins": [
+    {
+      "id": "studio",
+      "label": "QR Studio",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/qrypt",
+        "version": "0.1.0",
+        "path": "dist/index.js"
+      },
+      "imports": [
+        {
+          "id": "styled",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/styled.js"
+          }
+        },
+        {
+          "id": "decode",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/decode.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/studio/examples",
+      "defaultExample": "generator",
+      "examples": [
+        {
+          "id": "generator",
+          "label": "QR Studio",
+          "description": "Design a real, scannable optical code from any text or URL.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        },
+        {
+          "id": "gradient",
+          "label": "Style Laboratory",
+          "description": "Explore module shapes and gradient ink while preserving QR structure.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "label": "Payloads & Imaging",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/qrypt",
+        "version": "0.1.0",
+        "path": "dist/index.js"
+      },
+      "imports": [
+        {
+          "id": "payloads",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/payloads.js"
+          }
+        },
+        {
+          "id": "png",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/png.js"
+          }
+        },
+        {
+          "id": "render",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/render.js"
+          }
+        },
+        {
+          "id": "decode",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/decode.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/tools/examples",
+      "defaultExample": "payloads",
+      "examples": [
+        {
+          "id": "payloads",
+          "label": "Payload Workshop",
+          "description": "Generate structured Wi-Fi, contact, email and location codes.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        },
+        {
+          "id": "export",
+          "label": "Export Laboratory",
+          "description": "Inspect SVG, PNG bytes, and raw RGBA output without network access.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        },
+        {
+          "id": "decode",
+          "label": "Decode Laboratory",
+          "description": "Round-trip generated pixels or decode a local QR image.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "label": "Advanced Formats",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/qrypt",
+        "version": "0.1.0",
+        "path": "dist/index.js"
+      },
+      "imports": [
+        {
+          "id": "advanced",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/advanced.js"
+          }
+        },
+        {
+          "id": "decode",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/decode.js"
+          }
+        },
+        {
+          "id": "logo",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/logo.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/advanced/examples",
+      "defaultExample": "binary",
+      "examples": [
+        {
+          "id": "binary",
+          "label": "Binary Laboratory",
+          "description": "Encode exact hexadecimal bytes and inspect the decoded byte sequence.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        },
+        {
+          "id": "logo",
+          "label": "Branding Workshop",
+          "description": "Place an original pixel monogram using Qrypt’s protected logo placement.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Signed QR",
+      "adapter": "dom",
+      "asset": {
+        "provider": "jsdelivr-npm",
+        "package": "@blcklab/qrypt",
+        "version": "0.1.0",
+        "path": "dist/index.js"
+      },
+      "imports": [
+        {
+          "id": "secure",
+          "asset": {
+            "provider": "jsdelivr-npm",
+            "package": "@blcklab/qrypt",
+            "version": "0.1.0",
+            "path": "dist/secure.js"
+          }
+        }
+      ],
+      "examplesRoot": ".principia/playground/security/examples",
+      "defaultExample": "signed",
+      "examples": [
+        {
+          "id": "signed",
+          "label": "Signature Laboratory",
+          "description": "Sign and verify a demonstration ticket using an ephemeral ES256 key.",
+          "viewport": {
+            "preset": "responsive",
+            "height": 800
+          }
+        }
+      ]
+    }
+  ]
+}

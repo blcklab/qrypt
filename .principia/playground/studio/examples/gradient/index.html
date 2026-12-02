@@ -1,0 +1,41 @@
+<main class="qrypt-shell">
+  <header>
+    <span class="qrypt-kicker">BLCKLAB / QRYPT / 0.1.0</span>
+    <h1>Style Laboratory</h1>
+    <p>Explore module shapes and gradient ink while preserving QR structure.</p>
+  </header>
+  <div class="qrypt-grid">
+    <section class="qrypt-panel">
+      <h2>Configuration</h2>
+      <div class="qrypt-controls">
+        <label for="qrypt-payload">Text
+          <textarea id="qrypt-payload" rows="3">Qrypt / Optical design</textarea>
+        </label>
+        <label for="qrypt-shape">Module shape
+          <select id="qrypt-shape">
+            <option value="square">Square</option>
+            <option value="rounded" selected>Rounded</option>
+            <option value="dot">Dot</option>
+          </select>
+        </label>
+        <label for="qrypt-from">Gradient start
+          <input id="qrypt-from" type="color" value="#142b42">
+        </label>
+        <label for="qrypt-to">Gradient end
+          <input id="qrypt-to" type="color" value="#27675e">
+        </label>
+      </div>
+      <p id="qrypt-status" class="qrypt-status" role="status" aria-live="polite">Ready</p>
+    </section>
+    <section class="qrypt-panel">
+      <h2>Optical output</h2>
+      <div id="qrypt-preview" class="qrypt-stage"></div>
+      <div class="qrypt-metrics">
+        <span id="qrypt-version">Version</span>
+        <span id="qrypt-size">Dimensions</span>
+        <span id="qrypt-mask">Mask</span>
+      </div>
+    </section>
+  </div>
+  <footer class="qrypt-foot">Generated locally · No external services · Qrypt 0.1.0</footer>
+</main>

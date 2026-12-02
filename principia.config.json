@@ -1,0 +1,16 @@
+{
+  "title": "Qrypt",
+  "description": "Zero-dependency TypeScript QR toolkit.",
+  "project": {
+    "label": "blcklab/qrypt",
+    "url": "https://github.com/blcklab/qrypt"
+  },
+  "ref": "master",
+  "content": {
+    "root": "."
+  },
+  "entry": "README.md",
+  "playground": {
+    "manifest": ".principia/playground.json"
+  }
+}

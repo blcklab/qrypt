@@ -1,0 +1,8 @@
+{
+  "description": "Place an original pixel monogram using Qrypt’s protected logo placement.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

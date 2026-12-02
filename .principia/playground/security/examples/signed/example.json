@@ -1,0 +1,8 @@
+{
+  "description": "Sign and verify a demonstration ticket using an ephemeral ES256 key.",
+  "autoRun": true,
+  "viewport": {
+    "preset": "responsive",
+    "height": 800
+  }
+}

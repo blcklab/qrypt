@@ -1,0 +1,31 @@
+<main class="qrypt-shell">
+  <header>
+    <span class="qrypt-kicker">BLCKLAB / QRYPT / 0.1.0</span>
+    <h1>Signature Laboratory</h1>
+    <p>Sign and verify a demonstration ticket using an ephemeral ES256 key.</p>
+  </header>
+  <div class="qrypt-grid">
+    <section class="qrypt-panel">
+      <h2>Configuration</h2>
+      <div class="qrypt-controls">
+        <label for="qrypt-ticket">Demo ticket
+          <input id="qrypt-ticket" type="text" value="QRYPT-DEMO-001">
+        </label>
+        <button id="qrypt-sign" type="button">Sign demonstration ticket</button>
+        <button id="qrypt-tamper" type="button">Verify tampered token</button>
+      </div>
+      <p id="qrypt-status" class="qrypt-status" role="status" aria-live="polite">Ready</p>
+    </section>
+    <section class="qrypt-panel">
+      <h2>Optical output</h2>
+      <div id="qrypt-preview" class="qrypt-stage"></div>
+      <div class="qrypt-metrics">
+        <span id="qrypt-version">Version</span>
+        <span id="qrypt-size">Dimensions</span>
+        <span id="qrypt-mask">Mask</span>
+      </div>
+      <pre id="qrypt-output" class="qrypt-code"></pre>
+    </section>
+  </div>
+  <footer class="qrypt-foot">Educational ephemeral key only · Signing is not encryption · Production signing belongs on a trusted server</footer>
+</main>

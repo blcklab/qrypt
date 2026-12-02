@@ -1,0 +1,58 @@
+<main class="qrypt-shell">
+  <header>
+    <span class="qrypt-kicker">BLCKLAB / QRYPT / 0.1.0</span>
+    <h1>QR Studio</h1>
+    <p>Design a real, scannable optical code from any text or URL.</p>
+  </header>
+  <div class="qrypt-grid">
+    <section class="qrypt-panel">
+      <h2>Configuration</h2>
+      <div class="qrypt-controls">
+        <label for="qrypt-payload">Text or URL
+          <textarea id="qrypt-payload" rows="3">https://github.com/blcklab/qrypt</textarea>
+        </label>
+        <label for="qrypt-level">Error correction
+          <select id="qrypt-level">
+            <option value="L">L · Low</option>
+            <option value="M">M · Medium</option>
+            <option value="Q">Q · Quartile</option>
+            <option value="H" selected>H · High</option>
+          </select>
+        </label>
+        <label for="qrypt-shape">Module shape
+          <select id="qrypt-shape">
+            <option value="square">Square</option>
+            <option value="rounded" selected>Rounded</option>
+            <option value="dot">Dot</option>
+          </select>
+        </label>
+        <label for="qrypt-finder">Finder pattern
+          <select id="qrypt-finder">
+            <option value="square">Square</option>
+            <option value="rounded" selected>Rounded</option>
+          </select>
+        </label>
+        <div class="qrypt-pair">
+          <label for="qrypt-dark">Ink
+            <input id="qrypt-dark" type="color" value="#173b49">
+          </label>
+          <label for="qrypt-light">Paper
+            <input id="qrypt-light" type="color" value="#ffffff">
+          </label>
+        </div>
+        <button id="qrypt-reset" type="button">Restore defaults</button>
+      </div>
+      <p id="qrypt-status" class="qrypt-status" role="status" aria-live="polite">Ready</p>
+    </section>
+    <section class="qrypt-panel">
+      <h2>Optical output</h2>
+      <div id="qrypt-preview" class="qrypt-stage"></div>
+      <div class="qrypt-metrics">
+        <span id="qrypt-version">Version</span>
+        <span id="qrypt-size">Dimensions</span>
+        <span id="qrypt-mask">Mask</span>
+      </div>
+    </section>
+  </div>
+  <footer class="qrypt-foot">Four-module quiet zone · Matrix verification is not a camera scan test · Qrypt 0.1.0</footer>
+</main>

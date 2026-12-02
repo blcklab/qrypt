@@ -1,0 +1,42 @@
+<main class="qrypt-shell">
+  <header>
+    <span class="qrypt-kicker">BLCKLAB / QRYPT / 0.1.0</span>
+    <h1>Payload Workshop</h1>
+    <p>Generate structured Wi-Fi, contact, email and location codes.</p>
+  </header>
+  <div class="qrypt-grid">
+    <section class="qrypt-panel">
+      <h2>Configuration</h2>
+      <div class="qrypt-controls">
+        <label for="qrypt-kind">Payload type
+          <select id="qrypt-kind">
+            <option value="wifi" selected>Wi-Fi</option>
+            <option value="contact">Contact</option>
+            <option value="email">Email</option>
+            <option value="sms">SMS</option>
+            <option value="geo">Location</option>
+          </select>
+        </label>
+        <label for="qrypt-first">Network / name / recipient / latitude
+          <input id="qrypt-first" type="text" value="Guest Lab">
+        </label>
+        <label for="qrypt-second">Password / email / message / longitude
+          <input id="qrypt-second" type="text" value="example-password">
+        </label>
+        <button id="qrypt-generate" type="button">Generate payload</button>
+      </div>
+      <p id="qrypt-status" class="qrypt-status" role="status" aria-live="polite">Ready</p>
+    </section>
+    <section class="qrypt-panel">
+      <h2>Optical output</h2>
+      <div id="qrypt-preview" class="qrypt-stage"></div>
+      <div class="qrypt-metrics">
+        <span id="qrypt-version">Version</span>
+        <span id="qrypt-size">Dimensions</span>
+        <span id="qrypt-mask">Mask</span>
+      </div>
+      <pre id="qrypt-output" class="qrypt-code"></pre>
+    </section>
+  </div>
+  <footer class="qrypt-foot">Generated locally · No external services · Qrypt 0.1.0</footer>
+</main>
