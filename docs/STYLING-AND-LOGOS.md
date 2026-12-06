@@ -1,70 +1,35 @@
 # Styling and logos
 
-Customize your QR code without changing the underlying data. Always confirm the final design scans on your target devices.
-
-## Colors and rounded modules
+## Colors, shapes, and gradients
 
 ```ts
 import { qrypt } from '@blcklab/qrypt'
-import { toStyledSVG, toStyledPNG } from '@blcklab/qrypt/styled'
+import { toStyledSVG } from '@blcklab/qrypt/styled'
 
-const qr = qrypt('https://example.com', { errorCorrectionLevel: 'H' })
-const appearance = {
-  scale: 10,
-  margin: 4,
-  moduleShape: 'rounded' as const,
-  finderStyle: 'rounded' as const,
-  darkColor: '#111827',
-  lightColor: '#FFFFFF',
-}
-
-const svg = toStyledSVG(qr, appearance)
-const png = toStyledPNG(qr, appearance)
-```
-
-Supported data module shapes: `square`, `rounded`, `dot`. Finder styles: `square`, `rounded`. Function modules remain protected by the renderer's design.
-
-## Two-color gradients
-
-```ts
+const qr = qrypt('https://example.com')
 const svg = toStyledSVG(qr, {
-  margin: 4,
   moduleShape: 'rounded',
+  finderStyle: 'rounded',
   gradient: { from: '#111827', to: '#334155', direction: 'vertical' },
   lightColor: '#FFFFFF',
 })
 ```
 
-Use `gradient` **instead of** `darkColor`, not both. Qrypt enforces a minimum foreground/background contrast of 4.5:1 for styled output, but contrast alone cannot guarantee scan reliability.
+Data modules can be `square`, `rounded`, or `dot`. The three large corner markers can be `square` or `rounded`. Choose either `darkColor` for a solid foreground or `gradient` for two colors. The foreground must be darker than the background with at least 4.5:1 contrast.
 
-## Put a logo inside a QR code
-
-Qrypt accepts a *decoded image*, not a PNG filename or network URL. Supply its raw RGBA pixels from your own image decoder.
+## Add a logo
 
 ```ts
 import { qrypt } from '@blcklab/qrypt'
-import { toLogoSVG, toLogoPNG } from '@blcklab/qrypt/logo'
-
-// A tiny example image. For a real logo, decode its RGBA pixels first.
-const logo = {
-  width: 1,
-  height: 1,
-  data: new Uint8ClampedArray([0, 0, 0, 255]),
-}
+import { toLogoPNG } from '@blcklab/qrypt/logo'
 
 const qr = qrypt('https://example.com', { errorCorrectionLevel: 'H' })
-const svg = toLogoSVG(qr, logo, { scale: 12, margin: 4 })
-const png = toLogoPNG(qr, logo, { scale: 12, margin: 4 })
+const logo = { width: 1, height: 1, data: new Uint8ClampedArray([0, 0, 0, 255]) }
+const png = toLogoPNG(qr, logo)
 ```
 
-Logo placement is intentionally conservative: Qrypt avoids covered finder, alignment and other protected QR function modules, may choose a smaller region, and throws if it can't safely place the image. Logo rendering requires level `Q` or `H`; keep logos small and test scans.
+Replace the example pixel with the `width`, `height`, and RGBA `data` from your decoded image. Logo rendering requires correction level `Q` or `H`. Qrypt looks for space near the center that avoids protected QR patterns. If placement fails, try a smaller `logoSize` or a larger QR version.
 
-## Recommended scanning practices
+Keep the four-module quiet zone, use a light background, and scan the final design on the devices and surfaces it will appear on.
 
-- Use dark foreground modules and a light, opaque background.
-- Preserve a quiet zone of at least four modules when practical.
-- Prefer `rounded` over very small `dot` modules when scanning matters most.
-- Test both digital and printed versions on different phone cameras, including dim lighting.
-- Do not assume a logo is safe simply because it fits in the center. QR alignment patterns also matter.
-
-See [export formats](EXPORTING.md) and [troubleshooting](TROUBLESHOOTING.md).
+[Export formats](EXPORTING.md) · [API reference](API.md) · [Troubleshooting](TROUBLESHOOTING.md)

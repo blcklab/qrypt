@@ -1,50 +1,28 @@
 # Generate QR codes
 
-Use `qrypt()` for text, links, numbers, and Unicode strings.
+Pass text, a URL, or a Unicode string to `qrypt()`.
 
 ```ts
 import { qrypt } from '@blcklab/qrypt'
 
-const qr = qrypt('Hello, 世界 🌎', {
-  errorCorrectionLevel: 'M',
-  version: 'auto',
-})
+const qr = qrypt('Hello, 世界!', { errorCorrectionLevel: 'Q' })
 ```
 
-## Choosing a version
+## Size and error correction
 
-Qrypt selects the smallest compatible version unless you specify one from 1 to 40:
+Qrypt supports QR Code Model 2, versions 1 through 40. It picks the smallest version that fits by default, from 21 × 21 to 177 × 177 modules. You can set a fixed `version` if you need a specific size. Qrypt throws a `RangeError` if the data exceeds that version's capacity at your chosen correction level.
 
-```ts
-const qr = qrypt('CHECK-IN', { version: 5, errorCorrectionLevel: 'Q' })
-```
+| Level | When to use it |
+| --- | --- |
+| `L` | You need more room for data and expect clean scans |
+| `M` | Everyday QR codes. This is the default |
+| `Q` | The code may be partly damaged or needs a small logo |
+| `H` | You want the most room for error correction |
 
-A version determines the number of modules: `21 × 21` for Version 1, up to `177 × 177` for Version 40. If the content is too long for your chosen version and correction level, Qrypt throws a `RangeError`; it does not silently resize an explicitly selected version.
+Higher correction leaves less space for data. Version 40-L holds up to 2,953 bytes in byte mode. A Unicode character can use several bytes, and numeric or alphanumeric text can sometimes be encoded more compactly.
 
-## Error correction levels
+## Read the matrix
 
-| Level | Error correction | Suggested use |
-| --- | --- | --- |
-| `L` | Lower | Maximum capacity in clean conditions |
-| `M` | Medium (default) | Most ordinary QR codes |
-| `Q` | Quartile | Some physical damage / styling |
-| `H` | High | Logo QR designs, with real-device testing |
+Use `qr.matrix()` to get a fresh copy of the QR pattern. `matrix[y][x]` is `true` for a dark module. The quiet zone is added when you render the image.
 
-Higher levels reduce data capacity. The familiar *7%, 15%, 25%, 30%* figures are approximate QR codeword correction proportions, **not** a guarantee that a similarly sized visual obstruction can be corrected.
-
-## Inspect the module matrix
-
-```ts
-const modules = qr.matrix()
-const topLeftIsDark = modules[0]?.[0]
-
-console.log(qr.version, qr.size, qr.mask, qr.errorCorrectionLevel)
-```
-
-`modules[y][x]` is a boolean indicating whether a module is dark. The returned matrix is a fresh copy you can inspect without modifying the Qrypt symbol.
-
-## Size and capacity
-
-The maximum standard byte-mode capacity is **2,953 bytes** in Version 40-L. This is not a promise for UTF-8 strings (where characters can use several bytes) or signed tokens. Qrypt handles numeric and alphanumeric sequences more compactly than arbitrary bytes when possible.
-
-For binary data that must remain byte-for-byte identical, use [advanced formats](ADVANCED.md). For URLs and contact data, see [payload builders](PAYLOADS.md).
+[Export images](EXPORTING.md) · [Encode raw bytes](ADVANCED.md)

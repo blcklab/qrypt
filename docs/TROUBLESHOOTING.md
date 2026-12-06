@@ -1,37 +1,29 @@
 # Troubleshooting
 
-## The QR code isn't scanning
+## The QR code won't scan
 
-1. Use dark modules on a light background and a four-module quiet zone (`margin: 4`).
-2. Increase output resolution (`scale`) or printed size so modules aren't tiny.
-3. Use a plain square QR before applying gradients, dots or a logo.
-4. Test the *final* displayed or printed image rather than only its source SVG.
-5. Improve lighting and focus; avoid glare, cropping and heavy blur.
+Try a plain QR with dark square modules, a light background, and `margin: 4`. Increase the printed size or render at a higher `scale` so the modules stay clear. Test the final image under even lighting with all three corner markers visible.
 
-No library can guarantee every QR scanner will accept every design.
+## The content won't fit
 
-## The content is too large
+Shorten the text or use a short link. If you set a fixed version, try `version: 'auto'`. Lower correction can fit more data at the cost of damage tolerance. See [QR size and error correction](GENERATING.md#size-and-error-correction).
 
-Shorten the text or encode a short HTTPS link. If you explicitly selected a version, consider using `version: 'auto'`. Lowering error correction may fit more data, but makes the symbol less damage-tolerant. Standard QR Code Model 2 tops out at 2,953 byte-mode bytes under Version 40-L.
+## The logo won't fit
 
-## The logo cannot be placed
-
-Use `errorCorrectionLevel: 'Q'` or `'H'`, shrink the logo, remove an explicit `logoSize`, or increase the QR version where appropriate. Qrypt avoids protected patterns and may reject a layout rather than damage the symbol.
+Use correction level `Q` or `H`. Try removing an explicit `logoSize` or choosing a larger QR version so Qrypt has room to avoid protected patterns. See [styling and logos](STYLING-AND-LOGOS.md).
 
 ## `decodePixels()` returns `null`
 
-Make sure you're passing **decoded raw pixels**, not JPEG/PNG file bytes. Check exact width, height, channel count and `format`. Try a clearer photograph with the entire QR and its borders visible. One image may contain several QR codes; Qrypt detects one, not a collection.
+Decode the photo to raw pixels first and check the dimensions and channel count. Try a clearer image with the whole QR and its border in frame. See [decoding QR codes](DECODING.md).
 
-## Contact, Wi-Fi, or event QR doesn't open the expected app
+## A Wi-Fi, contact, or event QR opens the wrong app
 
-Different camera apps handle payload formats differently. Inspect the encoded string with a generic QR scanner first. Keep fields concise and verify with your target devices.
+Scan the code with a reader that shows the raw text to check the payload. Test with the camera or scanner app your users use, as supported formats vary. See [common QR payloads](PAYLOADS.md).
 
-## Signature verification fails
+## A signature check fails
 
-Confirm your application uses the correct trusted issuer, audience, purpose, key ID and public key. Check expiration and clock skew, and whether a key has been retired or revoked. Verify that any replay/redemption database hook is operating atomically. A signed token can be copied; signature validation alone does not prove device or person identity.
+Read `result.reason` and check the configured issuer, audience, purpose, and trusted key. If the token looks expired or too early, check the clocks on the issuer and verifier. A `replayed` result means the redemption callback rejected the pass. See [signed QR codes](SECURE-QR.md).
 
-## Import errors
+## An import fails
 
-Import from the named subpath, for example `@blcklab/qrypt/png`, not an internal file under `dist/`. Before public npm release, build Qrypt locally and install it with a `file:` dependency. The source package is currently unpublished.
-
-See [the API reference](API.md) or [documentation index](README.md).
+Use the package entry points, such as `@blcklab/qrypt/png`. See the [API reference](API.md) for the full list.

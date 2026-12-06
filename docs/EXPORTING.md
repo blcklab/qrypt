@@ -1,71 +1,50 @@
-# Export SVG, PNG and pixels
+# Export SVG, PNG, and pixels
 
-The output format doesn't change the encoded content. Choose the format based on where the QR code will be displayed or printed.
+Use SVG for scalable images, PNG for a bitmap, or raw pixels for a Canvas or image library.
 
-## SVG — crisp at any size
+## SVG
 
 ```ts
 import { qrypt, toSVG } from '@blcklab/qrypt'
 
-const svg = toSVG(qrypt('https://example.com'), {
-  scale: 10,
-  margin: 4,
-  darkColor: '#000000',
-  lightColor: '#FFFFFF',
-})
+const svg = toSVG(qrypt('https://example.com'), { scale: 10 })
 ```
 
-SVG is included with the core package. It works well for scalable print assets and web display.
-
-## PNG — portable image bytes
+## PNG and data URLs
 
 ```ts
 import { qrypt } from '@blcklab/qrypt'
 import { toPNG, toPNGDataURL } from '@blcklab/qrypt/png'
 
-const qr = qrypt('Hello')
-const png = toPNG(qr, { scale: 8, margin: 4 }) // Uint8Array
-const dataUrl = toPNGDataURL(qr)                 // data:image/png;base64,...
+const qr = qrypt('https://example.com')
+const png = toPNG(qr) // Uint8Array
+const dataUrl = toPNGDataURL(qr)
 ```
 
-Save PNG in Node.js:
+In Node.js, pass `png` to `writeFile('my-code.png', png)`. In a browser, you can use `dataUrl` as an image source.
 
-```ts
-import { writeFile } from 'node:fs/promises'
-import { qrypt } from '@blcklab/qrypt'
-import { toPNG } from '@blcklab/qrypt/png'
-
-await writeFile('my-code.png', toPNG(qrypt('Hello')))
-```
-
-## Raw pixels — integrate with another renderer
+## Raw pixels
 
 ```ts
 import { qrypt } from '@blcklab/qrypt'
 import { toPixels } from '@blcklab/qrypt/render'
 
-const image = toPixels(qrypt('Hello'), {
-  scale: 8,
-  darkAlpha: 255,
-  lightAlpha: 0,
-})
-
-console.log(image.width, image.height, image.data.length)
+const { width, height, data } = toPixels(qrypt('https://example.com'))
 ```
 
-`image.data` is a row-major `Uint8ClampedArray` of RGBA channels (four bytes per pixel). This is useful with browser Canvas or custom image libraries; Qrypt itself never accesses Canvas.
+`data` is a row-major `Uint8ClampedArray` with four channels per pixel in RGBA order.
 
 ## Render options
 
 | Option | Default | Meaning |
 | --- | --- | --- |
-| `scale` | `8` | Pixels per module, positive integer |
-| `margin` | `4` | Quiet-zone width in modules |
-| `darkColor` | `#000000` | Foreground, six-digit hex |
-| `lightColor` | `#FFFFFF` | Background, six-digit hex |
-| `darkAlpha` | `255` | Dark opacity for PNG/pixels |
-| `lightAlpha` | `255` | Background opacity for PNG/pixels |
+| `scale` | `8` | Pixels per module, as a positive integer |
+| `margin` | `4` | Width of the quiet zone in modules, as a nonnegative integer |
+| `darkColor` | `#000000` | Foreground color in six-digit hex |
+| `lightColor` | `#FFFFFF` | Background color in six-digit hex |
+| `darkAlpha` | `255` | Foreground opacity from 0 to 255 for plain PNG and pixels |
+| `lightAlpha` | `255` | Background opacity from 0 to 255 for plain PNG and pixels |
 
-Image width equals `(qr.size + margin * 2) * scale` pixels. Transparent PNG requires the appropriate alpha option and is not necessarily suitable for camera scanning over arbitrary backgrounds.
+Each side is `(qr.size + 2 * margin) * scale` pixels. For a transparent PNG, set `lightAlpha: 0` and test the code against the background it will appear on.
 
-**Tip:** Keep the light quiet zone and avoid resizing bitmap QR output with blurry interpolation. See [styling and logos](STYLING-AND-LOGOS.md).
+[Styling and logos](STYLING-AND-LOGOS.md) · [Troubleshooting](TROUBLESHOOTING.md)

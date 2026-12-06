@@ -1,19 +1,14 @@
 # Changelog
 
-This page describes Qrypt from a user's perspective. Detailed milestone logs and release audits are local maintainer records and are not included in the npm package.
+## 0.1.0 (2026-10-21)
 
-## Unreleased — 0.1.0 preview
+First release.
 
-The first Qrypt release candidate includes:
-
-- Standard QR Code Model 2 generation (Versions 1–40, error correction L/M/Q/H) with mixed text encoding and SVG output.
-- Optional PNG, RGBA pixel, styled, gradient and logo rendering.
-- Common QR payload builders for Wi-Fi, contact cards, email, SMS, phone, geo and calendar events.
-- QR decoding from a module matrix or raw image pixels, including Reed–Solomon repair.
-- Advanced binary, Kanji, GS1 and structured-append encoding.
-- ES256 signed QR payloads with trusted verification, key rotation, revocation hooks and optional replay protection integration.
-- ESM/CommonJS and TypeScript declaration exports with zero runtime npm dependencies.
-
-**Status:** Not yet published. QR image decoding remains sensitive to severe blur, clipped markers, and very small modules. Real-device scan acceptance and security review remain important before production-critical deployments.
+- Generate QR codes with automatic version selection and export to SVG, PNG, or raw pixels.
+- Style QR codes with custom colors, gradients, shapes, and logos.
+- Build QR payloads for Wi-Fi, contacts, messages, phone numbers, locations, and calendar events.
+- Decode QR matrices and raw image pixels.
+- Encode binary data, Kanji, GS1, and structured append.
+- Sign and verify ES256 QR payloads with trusted keys and optional one-time redemption.
 
 [Getting started](docs/GETTING-STARTED.md) · [Full documentation](docs/README.md)

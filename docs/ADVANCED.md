@@ -1,51 +1,32 @@
 # Advanced QR formats
 
-Most applications should use [`qrypt(text)`](GENERATING.md). Use the advanced entry when you need exact binary bytes or a specialized QR mode.
+Use these functions when you need the original bytes or a specific QR mode.
 
-## Lossless binary
-
-```ts
-import { qryptBytes } from '@blcklab/qrypt/advanced'
-
-const bytes = new Uint8Array([0, 1, 2, 255])
-const qr = qryptBytes(bytes)
-```
-
-Binary input is not changed through text encoding or normalization. Capacity still depends on QR version and error correction.
-
-## QR Kanji mode
+## Binary, Kanji, and GS1
 
 ```ts
-import { qryptKanji } from '@blcklab/qrypt/advanced'
+import { qryptBytes, qryptKanji, qryptGS1 } from '@blcklab/qrypt/advanced'
 
-// Already-encoded Shift-JIS bytes for a supported QR Kanji character.
-const qr = qryptKanji(new Uint8Array([0x8a, 0xbf]))
+const binary = qryptBytes(new Uint8Array([0, 1, 2, 255]))
+const kanji = qryptKanji(new Uint8Array([0x8a, 0xbf]))
+const gs1 = qryptGS1('0109501101530003')
 ```
 
-Qrypt does **not** convert Unicode to Shift-JIS. Supply valid paired bytes from your application's converter; unsupported byte pairs are rejected.
+- `qryptBytes()` preserves each input byte.
+- `qryptKanji()` takes Shift-JIS byte pairs for supported QR Kanji characters. Convert text to Shift-JIS in your app first.
+- `qryptGS1()` adds the FNC1 marker. Format and validate the GS1 application identifiers in your app. Use the ASCII group separator (`\x1d`) where the field format requires it.
 
-## GS1 QR
-
-```ts
-import { qryptGS1 } from '@blcklab/qrypt/advanced'
-
-const qr = qryptGS1('0109501101530003')
-```
-
-The caller must format GS1 application identifiers correctly. Qrypt adds the FNC1-first-position QR encoding but does **not** validate GS1 AI rules. Use ASCII group separator (`\x1d`) for variable-length fields when required.
-
-## Structured append (2–16 symbols)
+## Split data across QR codes
 
 ```ts
 import { qryptStructuredAppend } from '@blcklab/qrypt/advanced'
 import { decodeMatrix, assembleStructuredAppend } from '@blcklab/qrypt/decode'
 
-const parts = [new Uint8Array([1, 2]), new Uint8Array([3, 4])]
-const symbols = qryptStructuredAppend(parts)
-const decodedParts = symbols.map(symbol => decodeMatrix(symbol.matrix()))
-const combined = assembleStructuredAppend(decodedParts)
+const symbols = qryptStructuredAppend([new Uint8Array([1, 2]), new Uint8Array([3, 4])])
+const parts = symbols.map(symbol => decodeMatrix(symbol.matrix()))
+const combined = assembleStructuredAppend(parts)
 ```
 
-Structured append splits data into multiple QR symbols. Most generic phone-camera apps **do not reliably assemble** multiple parts. Its XOR parity is only a basic consistency check, **not cryptographic authentication**.
+Structured append supports 2 to 16 symbols. Test whether your target scanner can assemble the full set. Its XOR parity checks for simple errors. For authentication, use a signature.
 
-See [signed QR codes](SECURE-QR.md) when you need authenticity rather than just a larger payload.
+[Generate text QR codes](GENERATING.md) · [Signed QR codes](SECURE-QR.md)

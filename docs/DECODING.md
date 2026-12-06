@@ -1,52 +1,33 @@
 # Decode QR codes
 
-Qrypt can read QR module matrices and raw pixel buffers. It does **not** access the camera or parse JPEG/PNG files for you.
+Use `decodeMatrix()` for a QR pattern and `decodePixels()` for an image you've decoded into pixels.
 
-## Decode a QR matrix
+## Read a matrix
 
 ```ts
 import { qrypt } from '@blcklab/qrypt'
 import { decodeMatrix } from '@blcklab/qrypt/decode'
 
-const matrix = qrypt('Hello from Qrypt').matrix()
-const decoded = decodeMatrix(matrix)
-
-console.log(decoded.text)
-console.log(decoded.correctedErrors)
+const result = decodeMatrix(qrypt('Hello from Qrypt').matrix())
+console.log(result.text)
 ```
 
-A matrix is a square `boolean[][]` **without** the white quiet zone.
+Pass a square boolean matrix with the quiet zone removed. Invalid QR data throws an error.
 
-## Decode an image buffer
+## Read an image
 
 ```ts
 import { qrypt } from '@blcklab/qrypt'
-import { toPixels } from '@blcklab/qrypt/render'
 import { decodePixels } from '@blcklab/qrypt/decode'
+import { toPixels } from '@blcklab/qrypt/render'
 
-const image = toPixels(qrypt('Scan me'), { scale: 10 })
-const result = decodePixels(image)
-
+const pixels = toPixels(qrypt('Scan me'))
+const result = decodePixels(pixels)
 console.log(result?.text ?? 'No QR code found')
 ```
 
-Supported input formats are `rgba` (default), `rgb` and `gray`. The pixel buffer must have exact dimensions and byte count. Qrypt searches for one QR symbol; when no symbol is detected it returns `null`. Invalid input can throw errors.
+For a photo in the browser, use Canvas `getImageData()` to get the pixels. You can also pass `{ width, height, data, format }` from another image decoder. Use packed `rgba` (the default), `rgb`, or `gray` pixels with a byte count that matches the dimensions and format. To scan from a camera, capture a frame in your app first.
 
-## Using a photo in a browser
+`decodePixels()` returns one QR code and its approximate corners, or `null` if it can't decode one. Invalid input throws. Both decoders return segment details. When the QR contains only byte segments, use `result.bytes` to read the original bytes.
 
-Decode a user-selected file into `ImageData` with browser Canvas, then pass `{ width, height, data }` to `decodePixels()`. Qrypt itself does not request camera permissions and does not fetch URLs. Avoid processing untrusted, unbounded images; Qrypt intentionally enforces a pixel budget.
-
-```ts
-// After your application has obtained ImageData from Canvas:
-const result = decodePixels({ width: imageData.width, height: imageData.height, data: imageData.data })
-```
-
-## Read binary data
-
-`decodeMatrix()` and `decodePixels()` return text and segment metadata; a decoded QR that consists entirely of byte segments can also include `bytes` (a `Uint8Array`). Use raw bytes when fidelity matters.
-
-## Known scanning limitations
-
-This is not a general-purpose camera SDK. QR codes with cropped finder patterns, very small modules, extreme perspective distortion or heavy blur may not be detected. Try a larger QR, cleaner focus, a wider quiet zone, and more uniform lighting.
-
-For specialized structured-append decoding, see [advanced formats](ADVANCED.md). For practical suggestions, see [troubleshooting](TROUBLESHOOTING.md).
+[Export raw pixels](EXPORTING.md) · [Advanced QR formats](ADVANCED.md) · [Troubleshooting](TROUBLESHOOTING.md)
